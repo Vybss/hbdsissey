@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Sissey</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;}
+
+.memory-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* ---- PAGE SYSTEM ---- */
+.page{position:fixed;inset:0;width:100%;height:100%;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity 0.8s ease;}
+.page.active{opacity:1;pointer-events:all;}
+
+/* ===== PAGE 1: HERO ===== */
+#hero{background:#000;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 50% 40%,#1a0033 0%,#0d0018 40%,#000 100%);}
+.stars{position:absolute;inset:0;overflow:hidden;}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,3s) infinite alternate;}
+@keyframes twinkle{0%{opacity:0.1;transform:scale(1);}100%{opacity:0.9;transform:scale(1.4);}}
+.energy-streak{position:absolute;background:linear-gradient(90deg,transparent,rgba(180,80,255,0.15),transparent);height:1px;animation:streak var(--d,8s) linear infinite;opacity:0;}
+@keyframes streak{0%{transform:translateX(-100%) translateY(0);opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{transform:translateX(200vw) translateY(var(--dy,20px));opacity:0;}}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orb-drift var(--d,12s) ease-in-out infinite alternate;}
+@keyframes orb-drift{0%{transform:translate(0,0);}100%{transform:translate(var(--tx,20px),var(--ty,-20px));}}
+
+.hero-content{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem;text-align:center;}
+
+.hero-image-wrap{position:relative;margin-bottom:2rem;}
+.hero-glow{position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(ellipse,rgba(200,100,255,0.5) 0%,rgba(100,50,255,0.3) 40%,transparent 70%);filter:blur(30px);animation:glow-pulse 3s ease-in-out infinite alternate;}
+@keyframes glow-pulse{0%{opacity:0.6;transform:scale(0.95);}100%{opacity:1;transform:scale(1.05);}}
+.hero-glow-ring{position:absolute;inset:-20px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,150,255,0.3) 0%,transparent 60%);filter:blur(15px);animation:glow-pulse 2s ease-in-out infinite alternate-reverse;}
+
+.her-img{position:relative;z-index:2;width:min(320px,70vw);height:auto;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 0 40px rgba(200,100,255,0.6)) drop-shadow(0 0 80px rgba(150,50,255,0.4));}
+@keyframes float{0%,100%{transform:translateY(0px);}50%{transform:translateY(-18px);}}
+
+.bday-img{width:min(500px,85vw);height:auto;filter:drop-shadow(0 0 20px rgba(255,200,0,0.8)) drop-shadow(0 0 40px rgba(255,150,0,0.5));margin-bottom:1.5rem;animation:title-glow 2s ease-in-out infinite alternate;}
+@keyframes title-glow{0%{filter:drop-shadow(0 0 15px rgba(255,200,0,0.7)) drop-shadow(0 0 35px rgba(255,150,0,0.4));}100%{filter:drop-shadow(0 0 25px rgba(255,220,0,1)) drop-shadow(0 0 60px rgba(255,180,0,0.7));}}
+
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,2.5vw,1.4rem);color:rgba(220,180,255,0.85);letter-spacing:0.2em;margin-bottom:2.5rem;text-shadow:0 0 20px rgba(200,100,255,0.5);}
+
+.cta-btn{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:0.3em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,rgba(150,50,255,0.3),rgba(200,100,255,0.3));border:1px solid rgba(200,150,255,0.5);padding:1rem 2.5rem;cursor:pointer;position:relative;overflow:hidden;transition:all 0.4s ease;backdrop-filter:blur(10px);}
+.cta-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,100,255,0.4),rgba(255,100,200,0.2));opacity:0;transition:opacity 0.3s;}
+.cta-btn:hover::before{opacity:1;}
+.cta-btn:hover{border-color:rgba(255,200,255,0.8);box-shadow:0 0 30px rgba(200,100,255,0.5),inset 0 0 20px rgba(200,100,255,0.1);transform:translateY(-2px);}
+
+/* ===== PAGE 2: EXPERIENCE ===== */
+#experience{background:#080010;overflow-y:auto;}
+.exp-content{
+  max-width:900px;
+  width:100%;
+  margin:0 auto;
+  padding:0; /* REMOVE TOP SPACE */
+}
+
+.section-title{font-family:'Cinzel',serif;font-size:clamp(1.2rem,3vw,1.8rem);color:rgba(220,180,255,0.9);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:2rem;text-align:center;border-bottom:1px solid rgba(200,100,255,0.2);padding-bottom:1rem;}
+
+/* Message */
+.message-block{text-align:center;padding:3rem 2rem;margin-bottom:4rem;background:rgba(200,100,255,0.03);border:1px solid rgba(200,100,255,0.1);position:relative;}
+.message-block::before{content:'"';font-family:'Cinzel Decorative',serif;font-size:6rem;color:rgba(200,100,255,0.15);position:absolute;top:-1rem;left:1rem;line-height:1;}
+.message-text{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2.5vw,1.4rem);color:rgba(255,255,255,0.85);line-height:1.9;font-style:italic;}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:4rem;}
+.gallery-card{aspect-ratio:1;background:linear-gradient(135deg,rgba(200,100,255,0.08),rgba(100,50,255,0.05));border:1px solid rgba(200,100,255,0.12);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:0.7rem;color:rgba(200,150,255,0.4);letter-spacing:0.1em;cursor:pointer;transition:all 0.3s;overflow:hidden;position:relative;}
+.gallery-card::after{content:'✦';font-size:2rem;color:rgba(200,100,255,0.2);}
+.gallery-card:hover{border-color:rgba(200,100,255,0.4);background:rgba(200,100,255,0.1);transform:scale(1.03);}
+
+/* Music */
+.music-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-bottom:4rem;}
+@media(max-width:500px){.music-grid{grid-template-columns:1fr;}}
+.artist-card{background:rgba(255,255,255,0.02);border:1px solid rgba(200,100,255,0.15);padding:1.5rem;display:flex;flex-direction:column;gap:0.8rem;transition:all 0.3s;position:relative;overflow:hidden;}
+.artist-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,100,255,0.06),rgba(100,50,255,0.04));opacity:0;transition:opacity 0.3s;}
+.artist-card:hover::before{opacity:1;}
+.artist-card:hover{border-color:rgba(200,100,255,0.4);transform:translateY(-3px);box-shadow:0 8px 30px rgba(200,100,255,0.15);}
+.artist-icon{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;}
+.artist-name{font-family:'Cinzel',serif;font-size:1rem;color:#fff;letter-spacing:0.05em;}
+.artist-genre{font-family:'Cormorant Garamond',serif;font-size:0.9rem;color:rgba(200,150,255,0.6);font-style:italic;}
+.play-btn{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.2em;color:rgba(200,150,255,0.9);border:1px solid rgba(200,100,255,0.3);background:transparent;padding:0.5rem 1.2rem;cursor:pointer;transition:all 0.3s;align-self:flex-start;}
+.play-btn:hover{background:rgba(200,100,255,0.15);border-color:rgba(200,100,255,0.7);color:#fff;}
+.play-btn {
+  display: inline-block;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 10;
+  position: relative;
+}
+
+/* Cake */
+.cake-section{text-align:center;margin-bottom:4rem;}
+.cake-wrap{cursor:pointer;display:inline-block;position:relative;user-select:none;transition:transform 0.2s;}
+.cake-wrap:hover{transform:scale(1.05);}
+.cake-wrap:active{transform:scale(0.97);}
+.cake-emoji{font-size:clamp(5rem,15vw,9rem);filter:drop-shadow(0 0 20px rgba(255,150,0,0.6));transition:filter 0.4s;}
+.cake-emoji.blown{filter:drop-shadow(0 0 5px rgba(100,100,100,0.3)) grayscale(0.5);}
+.cake-hint{font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(200,150,255,0.5);font-size:0.9rem;margin-top:0.5rem;}
+.smoke{display:none;font-size:1.5rem;animation:smoke-rise 1.5s ease-out forwards;}
+@keyframes smoke-rise{0%{opacity:1;transform:translateY(0);}100%{opacity:0;transform:translateY(-40px);}}
+.cake-state-msg{font-family:'Cinzel',serif;font-size:0.85rem;letter-spacing:0.15em;color:rgba(200,150,255,0.7);margin-top:0.5rem;min-height:1.5em;}
+
+/* Nav buttons */
+.nav-btn{display:block;margin:0 auto;font-family:'Cinzel',serif;font-size:0.9rem;letter-spacing:0.3em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,rgba(150,50,255,0.25),rgba(200,100,255,0.25));border:1px solid rgba(200,150,255,0.4);padding:1rem 2.5rem;cursor:pointer;transition:all 0.4s;text-align:center;}
+.nav-btn:hover{border-color:rgba(200,200,255,0.8);box-shadow:0 0 25px rgba(200,100,255,0.4);transform:translateY(-2px);}
+
+.exp-header{
+  text-align:center;
+  padding:0;
+  margin-bottom:1rem;
+}
+.exp-header h1{font-family:'Cinzel Decorative',serif;font-size:clamp(1.5rem,4vw,2.5rem);color:#fff;letter-spacing:0.1em;margin-bottom:0.5rem;}
+.exp-header p{font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(200,150,255,0.6);}
+
+/* ===== PAGE 3: VERSE ===== */
+#verse{background:#05030a;overflow-y:auto;}
+.verse-bg{position:absolute;inset:0;background:
+  radial-gradient(ellipse 60% 60% at 20% 20%,rgba(80,40,0,0.3),transparent),
+  radial-gradient(ellipse 60% 60% at 80% 80%,rgba(60,30,0,0.2),transparent),
+  repeating-linear-gradient(45deg,rgba(180,140,0,0.015) 0px,rgba(180,140,0,0.015) 1px,transparent 1px,transparent 20px);
+pointer-events:none;}
+.verse-content{
+  display:flex;
+  flex-direction:column;
+  align-items:center;  /* CENTER EVERYTHING */
+  justify-content:center;
+  text-align:center;
+}
+.verse-ornament{font-size:2rem;color:rgba(180,140,0,0.6);letter-spacing:0.5em;margin-bottom:2rem;text-shadow:0 0 20px rgba(180,140,0,0.4);}
+.verse-label{font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.4em;color:rgba(180,140,0,0.5);text-transform:uppercase;margin-bottom:3rem;}
+.verse-book{font-family:'Cinzel Decorative',serif;font-size:clamp(1.5rem,4vw,2.2rem);color:rgba(220,180,60,0.9);letter-spacing:0.1em;margin-bottom:0.5rem;text-shadow:0 0 30px rgba(180,140,0,0.5);}
+.verse-ref{font-family:'Cinzel',serif;font-size:1rem;color:rgba(180,140,0,0.6);letter-spacing:0.2em;margin-bottom:3rem;}
+.verse-divider{width:200px;height:1px;background:linear-gradient(90deg,transparent,rgba(180,140,0,0.5),transparent);margin:0 auto 3rem;}
+.verse-text{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,3.5vw,2rem);color:rgba(255,245,220,0.95);line-height:1.8;max-width:650px;font-style:italic;margin-bottom:3rem;text-shadow:0 2px 20px rgba(0,0,0,0.5);}
+.verse-close{
+  max-width:500px;
+  margin:0 auto;
+  text-align:center;
+  line-height:1.7;
+}
+.verse-frame{
+  border:1px solid rgba(180,140,0,0.2);
+  padding:2rem;
+  max-width:700px;
+  width:100%;
+  margin:0 auto;
+  text-align:center; /* FORCE CENTER */
+}
+.verse-frame::before{top:-0.7rem;left:50%;transform:translateX(-50%);}
+.verse-frame::after{bottom:-0.7rem;left:50%;transform:translateX(-50%);}
+.back-btn{font-family:'Cinzel',serif;font-size:0.8rem;letter-spacing:0.3em;color:rgba(180,140,0,0.7);border:1px solid rgba(180,140,0,0.3);background:transparent;padding:0.8rem 2rem;cursor:pointer;transition:all 0.3s;margin-top:1rem;}
+.back-btn:hover{color:rgba(220,180,60,1);border-color:rgba(180,140,0,0.7);box-shadow:0 0 20px rgba(180,140,0,0.2);}
+
+/* transition overlay */
+.overlay{position:fixed;inset:0;background:#000;z-index:9999;pointer-events:none;opacity:0;transition:opacity 0.4s ease;}
+.overlay.show{opacity:1;}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- ========== PAGE 1: HERO ========== -->
+<div class="page active" id="hero">
+  <div class="hero-bg"></div>
+
+  <!-- stars -->
+  <div class="stars" id="stars"></div>
+
+  <!-- energy streaks -->
+  <div class="energy-streak" style="--d:9s;top:20%;--dy:-30px;animation-delay:0s;width:60%;left:-10%;"></div>
+  <div class="energy-streak" style="--d:13s;top:55%;--dy:50px;animation-delay:3s;width:40%;left:20%;"></div>
+  <div class="energy-streak" style="--d:11s;top:75%;--dy:-10px;animation-delay:6s;width:50%;left:5%;"></div>
+
+  <!-- orbs -->
+  <div class="orb" style="width:400px;height:400px;background:rgba(150,50,255,0.15);top:10%;left:5%;--d:15s;--tx:30px;--ty:-20px;"></div>
+  <div class="orb" style="width:300px;height:300px;background:rgba(255,50,200,0.1);bottom:10%;right:5%;--d:18s;--tx:-20px;--ty:30px;animation-delay:3s;"></div>
+  <div class="orb" style="width:200px;height:200px;background:rgba(100,100,255,0.1);top:50%;right:15%;--d:12s;--tx:10px;--ty:-40px;animation-delay:6s;"></div>
+
+  <div class="hero-content">
+    <div class="hero-image-wrap">
+      <div class="hero-glow"></div>
+      <div class="hero-glow-ring"></div>
+      <img class="her-img" src="her-floating.png" alt="Hero" id="herImg"/>
+    </div>
+    <img class="bday-img" src="invinciblebday.png" alt="Happy Birthday Sissey" id="bdyImg"/>
+    <p class="hero-sub">21 Nation kana sissssseyyy, OoOoOoOoHhHhH!</p>
+    <button class="cta-btn" onclick="navigate('experience')">CLICK THIS NIGGA</button>
+  </div>
+</div>
+
+<!-- ========== PAGE 2: EXPERIENCE ========== -->
+<div class="page" id="experience">
+  <div class="exp-content">
+    <div class="exp-header">
+      <h1>HAPPY 21st BDAY!</h1>
+      <p>Wishing you the best of health and everything.</p>
+    </div>
+
+    <button class="back-btn" onclick="navigate('hero')">← Back to Viltrum</button><br><br>
+
+    <!-- MESSAGE -->
+    <div class="section-title">A Message From the Viltrum Empire</div>
+    <div class="message-block">
+      <p class="message-text">
+  
+To my siiiiiseeeeeyyyyy,
+
+You’ve always been someone who carries grace in every step and fire in every pursuit.
+Today isn’t just a birthday, despite what you instill in your mind, it’s a celebration of everything you are, everything you’ve overcome, and everything this world is about to witness you become.
+
+I know this past year hasn’t been easy. It’s been hard fought in ways people don’t always see, but that’s exactly what makes you stronger. And for the years to come, don’t pray for an easy life… pray to become someone even stronger, someone who can stand firm no matter what comes. Especially in times like these.
+
+You are extraordinary nation. Never forget that. You know the rest sissey.
+
+And no matter what,
+BE INVINCIBOWLLL!
+
+      </p>
+    </div>
+
+    <!-- GALLERY -->
+    <div class="section-title">ALBUM</div>
+    <div class="gallery-grid">
+  <div class="gallery-card"><img src="memory1.jpg" alt="Memory 1" class="memory-img"></div>
+  <div class="gallery-card"><img src="memory2.jpg" alt="Memory 2" class="memory-img"></div>
+  <div class="gallery-card"><img src="memory3.jpg" alt="Memory 3" class="memory-img"></div>
+  <div class="gallery-card"><img src="memory4.jpg" alt="Memory 4" class="memory-img"></div>
+  <div class="gallery-card"><img src="memory5.JPG" alt="Memory 5" class="memory-img"></div>
+  <div class="gallery-card"><img src="memory6.jpg" alt="Memory 6" class="memory-img"></div>
+</div>
+
+    <!-- MUSIC -->
+    <div class="section-title">MUSIC FOR YOW</div>
+    <div class="music-grid">
+      <div class="artist-card">
+        <div class="artist-icon" style="background:linear-gradient(135deg,#8b00ff,#4400aa);">💜</div>
+        <div class="artist-name">BTS</div>
+        <div class="artist-genre">K-Pop / Pop</div>
+        <a class="play-btn" href="https://youtu.be/_gyultVTesk?si=xGTFN2sEgehMygCv" target="_blank">
+  ▶ Play
+</a>
+      </div>
+      <div class="artist-card">
+        <div class="artist-icon" style="background:linear-gradient(135deg,#ff6600,#883300);">🌿</div>
+        <div class="artist-name">Tyler, The Creator</div>
+        <div class="artist-genre">Hip-Hop / Neo-Soul</div>
+        <a class="play-btn" href="https://youtu.be/16KSivdIGjQ?si=RfRVSxsnLeqpmpjc" target="_blank">
+  ▶ Play
+</a>
+      </div>
+      <div class="artist-card">
+        <div class="artist-icon" style="background:linear-gradient(135deg,#1a6b3c,#0a3320);">🎵</div>
+        <div class="artist-name">Daniel Caesar</div>
+        <div class="artist-genre">R&B / Soul</div>
+        <a class="play-btn" href="https://youtu.be/PzIAMD-1rsI?si=hBMiYtXfwMWs2CXv" target="_blank">
+  ▶ Play
+</a>
+      </div>
+      <div class="artist-card">
+        <div class="artist-icon" style="background:linear-gradient(135deg,#cc0000,#660000);">💀</div>
+        <div class="artist-name">A$AP Rocky</div>
+        <div class="artist-genre">Hip-Hop / Rap</div>
+        <a class="play-btn" href="https://youtu.be/snY-MhPcPg0?si=aQLpIDsuPM2fdfFQ" target="_blank">
+  ▶ Play
+</a>
+      </div>
+    </div>
+
+    <!-- CAKE -->
+    <div class="section-title">Make a Wish HERE</div>
+    <div class="cake-section">
+      <div class="cake-wrap" id="cakeWrap" onclick="toggleCake()">
+        <div class="cake-emoji" id="cakeEmoji">🎂</div>
+      </div>
+      <div class="cake-hint">Click to blow out the candles</div>
+      <div class="cake-state-msg" id="cakeMsg"></div>
+    </div>
+
+    <button class="nav-btn" onclick="navigate('verse')">View Verse ✦</button>
+  </div>
+</div>
+
+<!-- ========== PAGE 3: VERSE ========== -->
+<div class="page" id="verse">
+  <div class="verse-bg"></div>
+  <div class="verse-content">
+    <div class="verse-ornament">✦ ✦ ✦</div>
+    <div class="verse-label">A Word Written For You</div>
+    <div class="verse-frame">
+      <div class="verse-book">Jeremiah 29</div>
+      <div class="verse-ref">Verse 11</div>
+      <div class="verse-divider"></div>
+      <div class="verse-text">
+        "For I know the plans I have for you,” declares the Lord, “plans to prosper you and not to harm you, plans to give you hope and a future."
+      </div>
+      <div class="verse-close">
+        This verse was written long before you were born — yet somehow, it reads like it was written just for you.
+      </div>
+    </div>
+    <div class="verse-ornament" style="margin-top:2rem;margin-bottom:1rem;">✦</div>
+    <button class="back-btn" onclick="navigate('experience')">← Return</button>
+  </div>
+</div>
+
+<script>
+
+// stars
+const starsEl = document.getElementById('stars');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const size=Math.random()*2.5+0.5;
+  s.style.cssText=`width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*4}s;animation-delay:${Math.random()*4}s;opacity:${0.1+Math.random()*0.5}`;
+  starsEl.appendChild(s);
+}
+
+// navigation
+function navigate(to){
+  const overlay=document.getElementById('overlay');
+  overlay.classList.add('show');
+  setTimeout(()=>{
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(to).classList.add('active');
+    document.getElementById(to).scrollTop=0;
+    setTimeout(()=>overlay.classList.remove('show'),100);
+  },400);
+}
+
+// cake
+let candleOn=true;
+function toggleCake(){
+  candleOn=!candleOn;
+  const emoji=document.getElementById('cakeEmoji');
+  const msg=document.getElementById('cakeMsg');
+  if(candleOn){
+    emoji.textContent='🎂';
+    emoji.classList.remove('blown');
+    msg.textContent='';
+  } else {
+    emoji.textContent='🍰';
+    emoji.classList.add('blown');
+    msg.textContent='✨ Wish otw. Let His will be done. ✨';
+  }
+}
+</script>
+</body>
+</html>
